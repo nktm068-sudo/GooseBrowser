@@ -1,0 +1,30 @@
+{
+  "name": "goose-browser",
+  "version": "0.0.0",
+  "description": "Goose Browser",
+  "main": "main.js",
+  "author": "Goose Browser",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder --win"
+  },
+  "devDependencies": {
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "com.goosebrowser.app",
+    "productName": "Goose Browser",
+    "win": {
+      "icon": "goose.ico",
+      "target": [
+        "nsis"
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    }
+  }
+}

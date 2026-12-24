@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Goose Browser</title>
+
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <!-- Фирменная рамка Goose Browser -->
+    <header class="browser-header">
+
+        <!-- Верхняя панель и вкладки -->
+        <div class="tabs-bar">
+
+            <div class="brand">
+                <div class="brand-icon">G</div>
+                <span>Goose</span>
+            </div>
+
+            <div id="tabs" class="tabs"></div>
+
+            <button
+                id="new-tab"
+                class="new-tab"
+                title="Новая вкладка"
+                type="button"
+            >+</button>
+
+            <!-- Кнопки управления окном -->
+            <div class="window-controls">
+
+                <button
+                    id="minimize"
+                    class="window-button"
+                    title="Свернуть"
+                    type="button"
+                >
+                    <span class="minimize-icon"></span>
+                </button>
+
+                <button
+                    id="maximize"
+                    class="window-button"
+                    title="Развернуть"
+                    type="button"
+                >
+                    <span class="maximize-icon"></span>
+                </button>
+
+                <button
+                    id="close-window"
+                    class="window-button close-window"
+                    title="Закрыть"
+                    type="button"
+                >
+                    <span class="close-icon">×</span>
+                </button>
+
+            </div>
+
+        </div>
+
+        <!-- Панель навигации -->
+        <div class="toolbar">
+
+            <div class="navigation-buttons">
+
+                <button id="back" title="Назад" type="button">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M15 18L9 12L15 6"/>
+                    </svg>
+                </button>
+
+                <button id="forward" title="Вперёд" type="button">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M9 18L15 12L9 6"/>
+                    </svg>
+                </button>
+
+                <button id="reload" title="Обновить" type="button">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M20 7V12H15"/>
+                        <path d="M19 12A7 7 0 1 1 17 6"/>
+                    </svg>
+                </button>
+
+                <button id="home" title="Домой" type="button">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M3 10.5L12 3L21 10.5"/>
+                        <path d="M5 9.5V21H19V9.5"/>
+                        <path d="M9 21V14H15V21"/>
+                    </svg>
+                </button>
+
+            </div>
+
+            <!-- Адресная строка -->
+            <form id="address-form" class="address-form">
+
+                <div class="address-security">
+                    <svg viewBox="0 0 24 24">
+                        <rect x="5" y="10" width="14" height="11" rx="2"/>
+                        <path d="M8 10V7A4 4 0 0 1 16 7V10"/>
+                    </svg>
+                </div>
+
+                <input
+                    id="address"
+                    type="text"
+                    placeholder="Поиск или введите адрес"
+                    autocomplete="off"
+                    spellcheck="false"
+                >
+
+                <button
+                    type="submit"
+                    class="go-button"
+                >
+                    Перейти
+                </button>
+
+            </form>
+
+            <!-- Дополнительные действия -->
+            <div class="toolbar-actions">
+
+                <button
+                    class="toolbar-action"
+                    title="Меню"
+                    type="button"
+                >
+                    <svg viewBox="0 0 24 24">
+                        <circle cx="5" cy="12" r="1"/>
+                        <circle cx="12" cy="12" r="1"/>
+                        <circle cx="19" cy="12" r="1"/>
+                    </svg>
+                </button>
+
+            </div>
+
+        </div>
+
+    </header>
+
+    <!-- Область отображения сайтов -->
+    <main
+        id="browser-area"
+        class="browser-area"
+    ></main>
+
+    <script src="renderer.js"></script>
+
+</body>
+</html>

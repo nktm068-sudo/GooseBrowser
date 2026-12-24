@@ -1,0 +1,417 @@
+* {
+    box-sizing: border-box;
+}
+
+:root {
+    --bg: #101114;
+    --header: #17191e;
+    --tabs: #121317;
+    --surface: #22252c;
+    --surface-hover: #30343d;
+    --border: #30333b;
+    --text: #f3f3f4;
+    --muted: #92959f;
+    --orange: #ff922e;
+    --orange-hover: #ffaa52;
+}
+
+body {
+    margin: 0;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Segoe UI", Arial, sans-serif;
+    user-select: none;
+}
+
+/* Верхняя панель */
+
+.browser-header {
+    width: 100%;
+    background: var(--header);
+    border-bottom: 1px solid var(--border);
+}
+
+/* Вкладки */
+
+.tabs-bar {
+    height: 43px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 5px 8px 0;
+    background: var(--tabs);
+    -webkit-app-region: drag;
+}
+
+/* Логотип */
+
+.brand {
+    height: 34px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 0 10px 0 5px;
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    -webkit-app-region: no-drag;
+}
+
+.brand-icon {
+    width: 25px;
+    height: 25px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(145deg, #ffad52, #ed741c);
+    border-radius: 8px;
+    color: #171717;
+    font-size: 16px;
+    font-weight: 900;
+    box-shadow: 0 2px 8px #ff922e33;
+}
+
+/* Контейнер вкладок */
+
+.tabs {
+    display: flex;
+    align-items: center;
+    flex: 1;
+    gap: 5px;
+    min-width: 0;
+    height: 100%;
+    overflow-x: auto;
+    -webkit-app-region: drag;
+}
+
+.tabs::-webkit-scrollbar {
+    display: none;
+}
+
+/* Одна вкладка */
+
+.tab {
+    height: 35px;
+    min-width: 100px;
+    max-width: 220px;
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0 10px;
+    background: #1b1d23;
+    border: 1px solid transparent;
+    border-radius: 9px 9px 0 0;
+    color: var(--muted);
+    cursor: pointer;
+    -webkit-app-region: no-drag;
+}
+
+.tab:hover {
+    background: #252830;
+}
+
+.tab.active {
+    background: #292c34;
+    border-color: #3a3e48;
+    border-bottom-color: #292c34;
+    color: white;
+}
+
+.tab-title {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    font-size: 12px;
+}
+
+/* Закрытие вкладки */
+
+.tab-close {
+    width: 21px;
+    height: 21px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    border-radius: 6px;
+    background: transparent;
+    color: #a7a9b0;
+    font-size: 17px;
+    cursor: pointer;
+}
+
+.tab-close:hover {
+    background: #414550;
+    color: white;
+}
+
+/* Новая вкладка */
+
+.new-tab {
+    width: 31px;
+    height: 30px;
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+    color: #ddd;
+    font-size: 23px;
+    cursor: pointer;
+    -webkit-app-region: no-drag;
+}
+
+.new-tab:hover {
+    background: #30333b;
+    color: var(--orange);
+}
+
+/* Управление окном */
+
+.window-controls {
+    display: flex;
+    align-items: center;
+    height: 100%;
+    margin-left: 5px;
+    -webkit-app-region: no-drag;
+}
+
+.window-button {
+    width: 43px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    border-radius: 5px 5px 0 0;
+    background: transparent;
+    color: #ddd;
+    cursor: pointer;
+}
+
+.window-button:hover {
+    background: #30333a;
+}
+
+.close-window:hover {
+    background: #e81123;
+    color: white;
+}
+
+.minimize-icon {
+    width: 11px;
+    height: 1px;
+    background: currentColor;
+    margin-top: 8px;
+}
+
+.maximize-icon {
+    width: 11px;
+    height: 11px;
+    border: 1px solid currentColor;
+    border-radius: 1px;
+}
+
+.maximize-icon.restored {
+    width: 10px;
+    height: 10px;
+    border: 1px solid currentColor;
+    position: relative;
+}
+
+.maximize-icon.restored::after {
+    content: "";
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    top: -4px;
+    left: 3px;
+    border: 1px solid currentColor;
+    background: var(--tabs);
+}
+
+.close-icon {
+    font-size: 23px;
+    font-weight: 300;
+    line-height: 1;
+}
+
+/* Панель навигации */
+
+.toolbar {
+    height: 52px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 7px 12px;
+    background: var(--header);
+    -webkit-app-region: drag;
+}
+
+/* Кнопки навигации */
+
+.navigation-buttons {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    -webkit-app-region: no-drag;
+}
+
+.navigation-buttons button {
+    width: 35px;
+    height: 35px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    border-radius: 9px;
+    background: transparent;
+    color: #d7d8dc;
+    cursor: pointer;
+}
+
+.navigation-buttons button:hover {
+    background: var(--surface-hover);
+}
+
+.navigation-buttons button:disabled {
+    opacity: 0.35;
+    cursor: default;
+}
+
+.navigation-buttons svg,
+.toolbar-action svg,
+.address-security svg {
+    width: 19px;
+    height: 19px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* Адресная строка */
+
+.address-form {
+    height: 37px;
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 9px;
+    background: #101216;
+    border: 1px solid #383b44;
+    border-radius: 11px;
+    transition: border-color 0.15s, box-shadow 0.15s;
+    -webkit-app-region: no-drag;
+}
+
+.address-form:focus-within {
+    border-color: var(--orange);
+    box-shadow: 0 0 0 2px #ff922e1a;
+}
+
+.address-security {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #8d929c;
+}
+
+.address-security svg {
+    width: 16px;
+    height: 16px;
+}
+
+.address-form input {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: white;
+    font-family: inherit;
+    font-size: 14px;
+    user-select: text;
+}
+
+.address-form input::placeholder {
+    color: #777b85;
+}
+
+/* Кнопка перехода */
+
+.go-button {
+    height: 27px;
+    padding: 0 13px;
+    border: none;
+    border-radius: 7px;
+    background: var(--orange);
+    color: #171717;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.15s;
+}
+
+.go-button:hover {
+    background: var(--orange-hover);
+}
+
+/* Дополнительные кнопки */
+
+.toolbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    -webkit-app-region: no-drag;
+}
+
+.toolbar-action {
+    width: 35px;
+    height: 35px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    border-radius: 9px;
+    background: transparent;
+    color: #ddd;
+    cursor: pointer;
+}
+
+.toolbar-action:hover {
+    background: var(--surface-hover);
+}
+
+/* Область сайта */
+
+.browser-area {
+    position: relative;
+    width: 100%;
+    height: calc(100vh - 95px);
+    background: white;
+}
+
+/* Выделение текста */
+
+input::selection {
+    background: #ff922e66;
+    color: white;
+}
+
+/* Защита интерактивных элементов от перетаскивания */
+
+button,
+input,
+.tab,
+.address-form,
+.toolbar-actions {
+    -webkit-app-region: no-drag;
+}
